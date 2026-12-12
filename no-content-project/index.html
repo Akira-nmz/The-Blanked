@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a14">
+  <title>NO CONTENT</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="room" id="room" aria-label="Sala NO CONTENT">
+    <div class="room-light"></div>
+    <div id="roomBoard" class="room-board">
+  <img id="roomBoardImage" alt="">
+  <canvas id="roomBoardCanvas"></canvas>
+</div>
+
+    <button class="hotspot fan-hotspot" id="fanHotspot" aria-label="Ligar ou desligar ventilador"></button>
+    <div class="fan-blades" id="fanBlades" aria-hidden="true"></div>
+
+    <button class="hotspot phone-hotspot" id="phoneHotspot" aria-label="Pegar celular"></button>
+    <button class="hotspot note-hotspot" id="noteHotspot" aria-label="Ler e escrever no papel"></button>
+    <button class="hotspot plant-hotspot" id="plantHotspot" aria-label="Olhar planta"></button>
+    <button class="hotspot shelf-hotspot" id="shelfHotspot" aria-label="Olhar estante"></button>
+    <button class="hotspot car-shelf-hotspot" id="carShelfHotspot" aria-label="Pegar carrinho da estante"></button>
+    <button class="hotspot book-hotspot" id="bookHotspot" aria-label="Puxar um livro"></button>
+
+    <div class="pencil" id="pencil" title="Lápis"></div>
+
+    <div class="toy-car" id="toyCar" aria-label="Carrinho arrastável">
+      <img id="carSprite" src="assets/car/placeholder-right.png" alt="Carrinho">
+    </div>
+
+    <div class="falling-car" id="fallingCar" aria-hidden="true">
+      <img src="assets/car/placeholder-fall.png" alt="">
+    </div>
+
+    <button class="store-car-btn" id="storeCarBtn">Guardar na estante</button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <div class="wake-screen" id="wakeScreen">
+    <div class="wake-copy">NO CONTENT</div>
+  </div>
+
+  <section class="modal" id="messageModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" data-close="messageModal" aria-label="Fechar">×</button>
+      <h2 id="messageTitle">Objeto</h2>
+      <p id="messageBody"></p>
+    </div>
+  </section>
+
+  <section class="modal" id="paperModal" aria-hidden="true">
+    <div class="paper-card">
+      <button class="modal-close" data-close="paperModal" aria-label="Fechar">×</button>
+      <div class="paper-heading">ANOTAÇÕES</div>
+      <p class="paper-help">Escreva usando o lápis. O conteúdo fica salvo neste navegador.</p>
+      <textarea id="paperText" placeholder="Escreva aqui..."></textarea>
+      <div class="paper-codes">
+        <div><span>CÓDIGO 01</span><strong id="paperCodeOne">----</strong></div>
+        <div><span>CÓDIGO 02</span><strong id="paperCodeTwo">----</strong></div>
+      </div>
+      <button class="primary-btn" id="savePaperBtn">Salvar anotação</button>
+    </div>
+  </section>
+
+  <section class="modal" id="bookModal" aria-hidden="true">
+    <div class="book-card">
+      <button class="modal-close" data-close="bookModal" aria-label="Fechar">×</button>
+      <div class="book-cover">NO<br>CONTENT<br><small>VOL. 01</small></div>
+      <div class="book-pages">
+        <h2>Registro da sala</h2>
+        <p>Algumas coisas parecem comuns até alguém decidir prestar atenção nelas.</p>
+        <p>O papel guarda duas combinações temporárias. Elas mudam quando a sala é aberta novamente.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="phone-overlay" id="phoneOverlay" aria-hidden="true">
+    <div class="phone-device" id="phoneDevice">
+      <div class="phone-screen">
+        <section class="phone-page active" id="pinPage">
+          <div class="phone-status"><span>NO CONTENT</span><span>100% ▰</span></div>
+          <div class="phone-center">
+            <div class="phone-clock" id="phoneClock">00:00</div>
+            <div class="lock-symbol">◆</div>
+            <h1>INSIRA O CÓDIGO</h1>
+            <p class="muted">Cada função possui uma senha própria.</p>
+            <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+            <button class="primary-btn" id="unlockBtn">ACESSAR</button>
+            <p class="error-text" id="pinMessage"></p>
+          </div>
+        </section>
+
+        <section class="phone-page" id="homePage">
+          <div class="phone-status"><span>NO CONTENT / SYSTEM</span><span>100% ▰</span></div>
+          <div class="phone-content">
+            <h1>WELCOME BACK</h1>
+            <p class="muted">Acesso principal liberado.</p>
+            <div class="app-grid">
+              <button class="app-tile" data-app="cameraPage"><b>◉</b> CAMERA <small>2026</small></button>
+              <button class="app-tile" data-app="messagesPage"><b>✉</b> MESSAGES <small>senha própria</small></button>
+              <button class="app-tile" data-app="filesPage"><b>▤</b> FILES <small>0404</small></button>
+              <button class="app-tile" data-app="secretPage"><b>?</b> UNKNOWN <small>código variável</small></button>
+              <button class="app-tile" data-app="boardPage"><b>▧</b> DISPLAY <small>0007</small></button>
+              <button class="app-tile" data-app="paperPage"><b>✎</b> PAPER <small>código variável</small></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="phone-page" id="cameraPage">
+          <div class="app-header"><button data-home>← HOME</button><span>SECURITY CAMERAS</span></div>
+          <div class="camera-scene" id="cameraScene">
+            <div class="camera-wall"></div><div class="camera-door"></div><div class="camera-shadow"></div>
+            <div class="camera-object">?</div><div class="camera-label" id="cameraLabel">CAM 01 / LIVE</div>
+          </div>
+          <div class="camera-controls"><button id="prevCamera">◀</button><span id="cameraNumber">CAM 01</span><button id="nextCamera">▶</button></div>
+        </section>
+
+        <section class="phone-page" id="messagesPage">
+          <div class="app-header"><button data-home>← HOME</button><span>MESSAGES</span></div>
+          <div class="app-content">
+            <article class="phone-message"><b>UNKNOWN</b><p>Você encontrou o aparelho.</p><small>12:34 AM</small></article>
+            <article class="phone-message"><b>SYSTEM</b><p>Nem todas as funções estão disponíveis no menu principal.</p><small>12:35 AM</small></article>
+          </div>
+        </section>
+
+        <section class="phone-page" id="filesPage">
+          <div class="app-header"><button data-home>← HOME</button><span>FILES</span></div>
+          <div class="app-content">
+            <h2>DOCUMENTS</h2>
+            <article class="phone-message"><b>readme.txt</b><p>O sistema registra alterações feitas na sala neste navegador.</p></article>
+            <article class="phone-message"><b>secret.dat</b><p>Arquivo protegido. Código de acesso: 0404.</p></article>
+          </div>
+        </section>
+
+        <section class="phone-page" id="secretPage">
+          <div class="app-header"><button data-home>← HOME</button><span>UNKNOWN</span></div>
+          <div class="app-content"><h2>ARQUIVO TEMPORÁRIO</h2><p id="secretCodeText"></p><p>Este acesso muda quando o site é aberto novamente.</p></div>
+        </section>
+
+        <section class="phone-page" id="boardPage">
+          <div class="app-header"><button data-home>← HOME</button><span>DISPLAY SETTINGS</span></div>
+          <div class="app-content">
+            <h2>PLACA DA SALA</h2>
+            <p>O editor da placa pode ser aberto com o código 0007.</p>
+            <button class="primary-btn" id="openBoardEditor">ABRIR EDITOR</button>
+          </div>
+        </section>
+
+        <section class="phone-page" id="paperPage">
+          <div class="app-header"><button data-home>← HOME</button><span>PAPER</span></div>
+          <div class="app-content">
+            <h2>ANOTAÇÕES</h2>
+            <p>O papel físico da mesa também pode ser acessado pelo código temporário.</p>
+            <button class="primary-btn" id="openPaperFromPhone">ABRIR ANOTAÇÕES</button>
+          </div>
+        </section>
+      </div>
+      <button class="phone-close" id="closePhone" aria-label="Guardar celular">×</button>
+    </div>
+  </section>
+
+  <section class="editor-overlay" id="boardEditor" aria-hidden="true">
+    <div class="editor-panel">
+      <header class="editor-header"><div><span class="eyebrow">NO CONTENT / CUSTOM DISPLAY</span><h2>EDITOR DA PLACA</h2></div><button id="closeBoardEditor" aria-label="Fechar editor">×</button></header>
+      <div class="editor-preview-wrap">
+        <div class="board-preview" id="boardPreview"><img id="boardImage" alt=""><canvas id="boardCanvas"></canvas><span id="boardDefaultText">NO CONTENT</span></div>
+      </div>
+      <div class="editor-tools">
+        <div class="tool-row"><label>Cor <input type="color" id="brushColor" value="#f0edff"></label><label>Pincel <input type="range" id="brushSize" min="2" max="32" value="7"></label><button id="eraserBtn">Borra</button><button id="clearBoardBtn">Limpar desenho</button></div>
+        <div class="tool-row"><label class="upload-label">Enviar imagem<input type="file" id="boardUpload" accept="image/*"></label><label>Zoom <input type="range" id="cropZoom" min="100" max="250" value="100"></label><button id="applyImageBtn" disabled>Aplicar imagem</button><button id="removeImageBtn">Remover imagem</button></div>
+        <div class="crop-hint">Depois de escolher uma imagem, arraste a prévia para ajustar o recorte. A imagem será adaptada ao formato da placa.</div>
+        <div class="tool-row"><button class="primary-btn" id="saveBoardBtn">SALVAR PLACA</button><button id="resetBoardBtn">RESTAURAR ORIGINAL</button></div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
